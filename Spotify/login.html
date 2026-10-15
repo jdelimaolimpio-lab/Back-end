@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Spotify</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="icon" href="spotify-logo-spotify-logo-transparent-spotify-icon-transparent-free-free-png.webp">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="inicio.html" aria-label="Spotify, início"><img src="spotify-logo-spotify-logo-transparent-spotify-icon-transparent-free-free-png.webp" alt="Spotify"></a>
+    <h1>Entrar no Spotify</h1>
+    <p class="subtitle">Ainda não tem uma conta? <a href="cadastro.html">Inscreva-se</a>.</p>
+    <form action="login.php" method="post">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      <button class="button button-green" type="submit">Entrar</button>
+    </form>
+  </main>
+</body>
+</html>

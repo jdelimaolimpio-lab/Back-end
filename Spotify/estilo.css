@@ -1,0 +1,83 @@
+﻿body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #121212;
+}
+.auth-page {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background: #181818;
+  border-radius: 12px;
+}
+.brand img {
+  display: block;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin: 0 auto 24px;
+}
+h1 { text-align: center; }
+.subtitle, .fine-print { text-align: center; color: #b3b3b3; }
+a { color: white; }
+form { display: grid; gap: 12px; }
+label { font-weight: bold; }
+input {
+  padding: 12px;
+  color: white;
+  background: #121212;
+  border: 1px solid #777;
+  border-radius: 4px;
+}
+button, .button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 24px;
+  color: black;
+  background: #1ed760;
+  border: 0;
+  border-radius: 24px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+.home-page { min-height: 100vh; background: #182b50; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6%;
+  background: black;
+}
+.topbar .brand img { margin: 0; }
+.topbar nav { display: flex; align-items: center; gap: 20px; }
+.hero { padding: 100px 20px; text-align: center; }
+.hero h1 { font-size: 48px; }
+footer { padding: 20px; color: #b3b3b3; text-align: center; }
+
+.video-card {
+  width: 280px;
+  max-width: 90%;
+  margin: 30px 6% 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px #0006;
+}
+.video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .video-card { width: 230px; margin-right: auto; }
+  .hero h1 { font-size: 36px; }
+}

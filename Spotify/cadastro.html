@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta | Spotify</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="icon" href="spotify-logo-spotify-logo-transparent-spotify-icon-transparent-free-free-png.webp">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="inicio.html" aria-label="Spotify, início"><img src="spotify-logo-spotify-logo-transparent-spotify-icon-transparent-free-free-png.webp" alt="Spotify"></a>
+    <h1>Crie sua conta grátis</h1>
+    <p class="subtitle">Ou <a href="login.html">entre na sua conta</a>.</p>
+    <form action="cadastro.php" method="post">
+      <label for="nome">Nome:</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
+      <label for="email">E-mail:</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="senha">Crie uma senha:</label>
+      <input id="senha" name="senha" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="date_nascimento">Data de nascimento:</label>
+      <input id="date_nascimento" name="date_nascimento" type="date" required>
+      <button class="button button-green" type="submit">Criar conta</button>
+    </form>
+    
+  </main>
+</body>
+</html>

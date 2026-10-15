@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Bet - Acerte o número</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>🎯 Jogo Acerte o número</h1>
+        <p>O PHP escolheu um número de 1 a 10. Será que você consegue adivinhar?</p>
+
+        <form action="processa.php" method="POST">
+            <div class="form-group">
+                <label for="palpite">Seu palpite (1 a 10):</label>
+                <input type="number" id="palpite" name="palpite" min="1" max="10" required>
+            </div>
+            <button type="submit">Tentar</button>
+        </form>
+    </main>
+</body>
+</html>
