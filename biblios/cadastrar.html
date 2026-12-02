@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblios | Cadastro de livros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="index.php">B</a>
+        <h1>Biblios</h1>
+        <nav>
+            <a href="index.php">Painel</a>
+            <a href="listar.php">Acervo</a>
+            <a href="cadastrar.html">Adicionar livro</a>
+            <a href="gestao-leitores.php">Leitores</a>
+            <a href="leitor.html">Cadastrar leitor</a>
+            <a href="gestao-emprestimos.php">Empréstimos</a>
+            <a href="emprestimo.php">Novo empréstimo</a>
+            <a href="devolucao.php">Devolução</a>
+            <a href="logout.php">Sair</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <p class="subtitulo">Sistema de gerenciamento do acervo da biblioteca</p>
+
+        <div class="formulario">
+            <h2>Cadastro de Livros</h2>
+            <form action="cadastrar.php" method="POST" enctype="multipart/form-data">
+                <label for="nome">Título do livro:</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex.: O Pequeno Príncipe" required>
+
+                <label for="autor">Autor(a):</label>
+                <input type="text" id="autor" name="autor" placeholder="Ex.: Antoine de Saint-Exupéry" required>
+
+                <label for="imagem">Capa do livro:</label>
+                <input type="file" id="imagem" name="imagem" accept="image/*">
+
+                <label for="categoria">Categoria:</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Fantasia">Fantasia</option>
+                    <option value="Ficção científica">Ficção científica</option>
+                    <option value="Biografia">Biografia</option>
+                    <option value="Infantil">Infantil</option>
+                    <option value="História">História</option>
+                    <option value="Outros">Outros</option>
+                </select>
+
+                <label for="ano">Ano de publicação:</label>
+                <input type="number" id="ano" name="ano" min="0" max="2100" placeholder="Ex.: 2024" required>
+
+                <label for="quantidade">Exemplares disponíveis:</label>
+                <input type="number" id="quantidade" name="quantidade" min="0" placeholder="Ex.: 10" required>
+
+                <button type="submit">Cadastrar livro</button>
+                <br><br>
+                <a href="listar.php">Ver livros</a>
+            </form>
+        </div>
+
+        <p class="rodape">Biblios © 2026 | Acervo da biblioteca</p>
+    </div>
+</body>
+</html>
