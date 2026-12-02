@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Bicho Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-auth">
+    <main class="auth-card">
+        <img class="logo-auth" src="logo.png" alt="Logo Bicho Bom">
+        <p class="eyebrow">CUIDADO QUE FAZ BEM</p>
+        <h1>Bem-vindo à Bicho Bom</h1>
+        <p class="texto-suave">Entre para acessar o sistema do pet shop.</p>
+        <form action="login.php" method="post">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p class="texto-suave">Ainda não tem acesso? <a href="cadastro_funcionario.html">Cadastre-se</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<?php
+
+session_start();
+
+if (!isset($_SESSION["usuario"])) {
+    header("Location: login.html");
+    exit;
+}
+
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | Bicho Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topo">
+        <a class="marca" href="index.php">
+            <img src="logo.png" alt="">
+            <span>Bicho Bom</span>
+        </a>
+        <nav>
+            <a href="index.php">Painel</a>
+            <a href="cadastrar_servico.html">Serviços</a>
+            <a href="logout.php">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container sobre">
+        <section class="sobre-hero">
+            <p class="eyebrow">NOSSA HISTÓRIA</p>
+            <h1>Carinho e cuidado em todas as fases da vida.</h1>
+            <p>
+                A Bicho Bom nasceu do sonho da Dra. Juliana, médica veterinária apaixonada
+                por animais. O atendimento começou em casa, com atenção a cada pequeno
+                paciente. Com o carinho das famílias e o crescimento da equipe, a clínica
+                ganhou um espaço próprio para acolher pets e seus tutores com conforto.
+            </p>
+            <img class="sobre-imagem"
+                 src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=85"
+                 alt="Cães brincando ao ar livre">
+        </section>
+
+        <section class="valores">
+            <article>
+               
+                <h2>Missão</h2>
+                <p>Promover saúde e bem-estar animal com cuidado responsável, atenção e respeito a cada família.</p>
+            </article>
+            <article>
+               
+                <h2>Visão</h2>
+                <p>Ser uma clínica de confiança, reconhecida pelo atendimento acolhedor e pela qualidade dos serviços.</p>
+            </article>
+            <article>
+               
+                <h2>Valores</h2>
+                <p>Empatia, ética, carinho, responsabilidade e compromisso com a vida dos animais.</p>
+            </article>
+        </section>
+
+        <section class="contato">
+            <div>
+                <p class="eyebrow">FALE COM A GENTE</p>
+                <h2>Estamos aqui para ajudar.</h2>
+            </div>
+            <div>
+                <p><strong>Endereço</strong><br>Rua das Flores, 120 — Centro</p>
+                <p><strong>Telefone</strong><br>(11) 3456-7890</p>
+                <p><strong>E-mail</strong><br>contato@bichobom.com.br</p>
+                <p><strong>Horário</strong><br>Segunda a sábado, das 8h às 18h</p>
+            </div>
+        </section>
+
+        <a class="link-voltar" href="index.php">Voltar ao painel</a>
+    </main>
+</body>
+</html>

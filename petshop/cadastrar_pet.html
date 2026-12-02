@@ -1,0 +1,86 @@
+<?php
+
+session_start();
+
+if (!isset($_SESSION["usuario"])) {
+    header("Location: login.html");
+    exit;
+}
+
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar pet | Bicho Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topo">
+        <a class="marca" href="index.php">
+            <img src="logo.png" alt="">
+            <span>Bicho Bom</span>
+        </a>
+        <nav>
+            <a href="index.php">Painel</a>
+            <a href="listar_pets.php">Pets</a>
+            <a href="logout.php">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="formulario">
+            <p class="eyebrow">FICHA DO PET</p>
+            <h1>Cadastrar pet</h1>
+            <p class="texto-suave">Cadastre os dados do novo paciente da Bicho Bom.</p>
+
+            <form action="cadastrar_pet.php" method="POST" enctype="multipart/form-data">
+                <label for="nome">Nome do pet</label>
+                <input type="text" id="nome" name="nome" maxlength="100" required>
+
+                <label for="dono">Dono (nome do cliente)</label>
+                <input type="text" id="dono" name="dono" maxlength="100" required>
+
+                <div class="duas-colunas">
+                    <div>
+                        <label for="especie">Espécie</label>
+                        <select id="especie" name="especie" required>
+                            <option value="">Selecione</option>
+                            <option value="Cachorro">Cachorro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Ave">Ave</option>
+                            <option value="Roedor">Roedor</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="raca">Raça</label>
+                <input type="text" id="raca" name="raca" maxlength="100" required>
+
+                <label for="idade">Idade (anos)</label>
+                <input type="number" id="idade" name="idade" min="0" required>
+
+                <label for="foto">Foto do pet (JPG, PNG, WEBP ou GIF; até 2 MB)</label>
+                <input type="file" id="foto" name="foto"
+                       accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif">
+
+                <button type="submit">Cadastrar pet</button>
+            </form>
+        </div>
+
+        <a class="link-voltar" href="index.php">Voltar ao painel</a>
+    </main>
+</body>
+</html>

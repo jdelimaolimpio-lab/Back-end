@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de funcionário | Bicho Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pagina-auth">
+    <main class="auth-card">
+        <a class="voltar" href="login.html">Voltar ao login</a>
+        <img class="logo-auth" src="logo.png" alt="Logo Bicho Bom">
+        <p class="eyebrow">ACESSO DA EQUIPE</p>
+        <h1>Cadastrar funcionário</h1>
+
+        <form action="cadastro_funcionario.php" method="post">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" maxlength="100" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" maxlength="100" required>
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" minlength="6" required>
+
+            <button type="submit">Criar acesso</button>
+        </form>
+
+        <p class="texto-suave">Já possui cadastro? <a href="login.html">Fazer login</a></p>
+    </main>
+</body>
+</html>
