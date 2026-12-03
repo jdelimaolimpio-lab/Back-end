@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza</title>
+    <link rel="stylesheet" href="pizza.css">
+</head>
+<body>
+    <div class="box">
+        <h1>Verace Pizzaria</h1>
+        <form action="pedido.php" method="POST">
+            <h3>1. Tamanho:</h3>
+            <label><input type="radio" name="tamanho" value="Broto" checked> Broto (R$ 45)</label>
+            <label><input type="radio" name="tamanho" value="Grande"> Grande (R$ 65)</label>
+
+            <h3>2. Sabores (1 ou 2):</h3>
+            <label><input type="checkbox" name="sabores[]" value="Calabresa"> Calabresa</label>
+            <label><input type="checkbox" name="sabores[]" value="Mussarela"> Mussarela</label>
+            <label><input type="checkbox" name="sabores[]" value="Frango"> Frango</label>
+            <label><input type="checkbox" name="sabores[]" value="Filé Mignon"> Filé Mignon</label>
+            <label><input type="checkbox" name="sabores[]" value="Brócolis com Bacon"> Brócolis com Bacon</label>
+
+            <h3>3. Borda:</h3>
+            <label><input type="radio" name="borda" value="Nenhuma" checked> Nenhuma (R$ 0)</label>
+            <label><input type="radio" name="borda" value="Catupiry"> Catupiry (R$ 5)</label>
+            <label><input type="radio" name="borda" value="Cheddar"> Cheddar (R$ 5)</label>
+
+            <h3>4. Refrigerante:</h3>
+            <select name="refri">
+                <option value="Nenhum">Nenhum</option>
+                <option value="Coca">Coca 2L (R$ 12)</option>
+                <option value="Guarana">Guaraná 2L (R$ 10)</option>
+                <option value="CocaLata">Coca Lata (R$ 6)</option>
+                <option value="DelValleLaranja">Del Valle Laranja (R$ 5)</option>
+                <option value="DelValleUva">Del Valle Uva (R$ 5)</option>
+            </select>
+
+            <h3>5. Cupom de Desconto:</h3>
+            <input type="text" name="cupom" placeholder="Digite ">
+
+            <h3>6. Forma de entrega:</h3>
+            <label><input type="radio" name="entrega" value="Retirada" checked> Retirada (R$ 0)</label>
+            <label><input type="radio" name="entrega" value="Moto"> Moto (R$ 7)</label>
+            <label for="endereco">Endereço para entrega:</label>
+            <input type="text" id="endereco" name="endereco" placeholder="Rua, número e bairro">
+
+            <button type="submit">Calcular Total</button>
+        </form>
+    </div>
+</body>
+</html>

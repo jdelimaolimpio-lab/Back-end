@@ -1,0 +1,22 @@
+<svg viewBox="0 0 760 210" role="img" aria-labelledby="atores-titulo atores-desc"
+            xmlns="http://www.w3.org/2000/svg">
+            <title id="atores-titulo">Armênia, Azerbaijão e a população de Nagorno-Karabakh</title>
+            <desc id="atores-desc">Ilustração dos dois países e da população local, cujas reivindicações e segurança
+              fazem parte da disputa.</desc>
+            <rect width="760" height="210" fill="#edf3f7" />
+            <rect x="45" y="46" width="190" height="12" rx="4" fill="#d4493f" />
+            <rect x="45" y="58" width="190" height="12" fill="#32659a" />
+            <rect x="45" y="70" width="190" height="12" rx="4" fill="#e98736" />
+            <text x="140" y="112" text-anchor="middle" fill="#173f5f" font-size="19" font-weight="700">Armênia</text>
+            <rect x="525" y="46" width="190" height="12" rx="4" fill="#2994bc" />
+            <rect x="525" y="58" width="190" height="12" fill="#d64242" />
+            <rect x="525" y="70" width="190" height="12" rx="4" fill="#398653" />
+            <text x="620" y="112" text-anchor="middle" fill="#173f5f" font-size="19" font-weight="700">Azerbaijão</text>
+            <path d="M238 65H324M522 65H436" stroke="#9cb7c8" stroke-width="4" stroke-linecap="round" />
+            <path d="M331 65l12-9v18Z" fill="#9cb7c8" />
+            <path d="M429 65l-12-9v18Z" fill="#9cb7c8" />
+            <circle cx="380" cy="57" r="25" fill="#d77935" />
+            <path d="M339 126c0-22 18-40 41-40s41 18 41 40v30h-82Z" fill="#173f5f" />
+            <text x="380" y="184" text-anchor="middle" fill="#53677b" font-size="15">Moradores de
+              Nagorno-Karabakh</text>
+          </svg>

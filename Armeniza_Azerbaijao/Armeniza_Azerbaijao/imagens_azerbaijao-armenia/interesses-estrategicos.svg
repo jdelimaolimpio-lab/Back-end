@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 190" role="img" aria-labelledby="energia-titulo energia-desc"
+            xmlns="http://www.w3.org/2000/svg">
+            <title id="energia-titulo">Corredor de energia entre o Mar Cáspio e a Europa</title>
+            <desc id="energia-desc">Ilustração de petróleo e gás saindo da região do Mar Cáspio por rotas de transporte
+              em direção aos mercados europeus.</desc>
+            <rect width="760" height="190" fill="#edf3f7" />
+            <path d="M0 132c70-25 113-25 184 0s112 25 184 0 113-25 184 0 113 25 208 0v58H0Z" fill="#c9e2ed" />
+            <path d="M95 115h170c35 0 30-53 68-53h98c35 0 35 53 72 53h125" fill="none" stroke="#d77935" stroke-width="9"
+              stroke-linecap="round" />
+            <path d="m612 115-20-13v26Z" fill="#d77935" />
+            <circle cx="95" cy="115" r="20" fill="#173f5f" />
+            <path d="M95 101c-7 10-10 15-10 20a10 10 0 0 0 20 0c0-5-3-10-10-20Z" fill="#fff" />
+            <circle cx="628" cy="115" r="20" fill="#173f5f" />
+            <path d="M618 115h20M628 105v20" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+            <text x="95" y="51" text-anchor="middle" fill="#173f5f" font-size="17" font-weight="700">Mar Cáspio</text>
+            <text x="628" y="51" text-anchor="middle" fill="#173f5f" font-size="17" font-weight="700">Mercados
+              europeus</text>
+            <text x="380" y="165" text-anchor="middle" fill="#53677b" font-size="14">rotas de petróleo e gás próximas ao
+              Cáucaso do Sul</text>
+          </svg>

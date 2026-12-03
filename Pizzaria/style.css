@@ -1,0 +1,41 @@
+body {
+    font-family: sans-serif;
+    background: #e02b2b;
+    padding-top: 20px;
+}
+
+.box {
+    background: rgb(172, 95, 95);
+    width: 380px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+label, select, button, .btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+button, .btn {
+    padding: 10px;
+    background: #dc3545;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+}
+
+.wsp {
+    background: #25d366;
+}
+
+.img-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}

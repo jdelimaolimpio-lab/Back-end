@@ -1,13 +1,15 @@
 <?php
 
-include "config/conexao.php";
+include "config/conexao.php"; // Carrega a conexão com o banco de dados.
 
+// $_GET lê o ID do produto que veio na URL.
 $id = $_GET["id"];
 
 $sql = "SELECT * FROM tb_produtos WHERE id = $id";
 
-$resultado = $conexao->query($sql);
+$resultado = $conexao->query($sql); // Executa a busca do produto no banco.
 
+// fetch() pega o registro encontrado; FETCH_ASSOC organiza os dados pelas colunas.
 $produto = $resultado->fetch(PDO::FETCH_ASSOC);
 
 ?>
@@ -36,15 +38,18 @@ $produto = $resultado->fetch(PDO::FETCH_ASSOC);
 
             <form action="atualizar.php" method="POST">
 
+                <!-- echo coloca o ID no campo oculto para enviá-lo ao salvar. -->
                 <input type="hidden" name="id"
                        value="<?php echo $produto["id"]; ?>">
 
                 <label for="nome">Nome do produto:</label>
 
+                <!-- htmlspecialchars trata caracteres especiais antes de exibir o nome no HTML. -->
                 <input type="text" id="nome" name="nome"
                        value="<?php echo htmlspecialchars($produto["nome"]); ?>"
                        required>
 
+                <!-- if compara a categoria salva e echo marca a opção correspondente. -->
                 <label for="categoria">Categoria:</label>
 
                 <select id="categoria" name="categoria" required>

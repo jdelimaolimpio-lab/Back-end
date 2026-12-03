@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jogo educativo de leitura geográfica sobre Armênia, Azerbaijão e Nagorno-Karabakh.">
+  <title>Mapa em disputa | GeoConflitos</title>
+  <style>
+    :root{color-scheme:light;--bg:#f3f5f8;--ink:#172435;--muted:#66758a;--blue:#173f5f;--blue2:#245b77;--pale:#e6eef4;--orange:#d77935;--line:#dce3ea;--white:#fff;--green:#24704e;--red:#a43c32}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}.page{width:min(1100px,calc(100% - 32px));margin:auto;padding:28px 0 54px}.back{color:var(--muted);font-weight:700;text-decoration:none}.back:hover{color:var(--blue)}
+    .hero{position:relative;overflow:hidden;margin:20px 0;padding:clamp(26px,5vw,48px);border-radius:24px;color:#fff;background:linear-gradient(120deg,#142f49,#245b77 68%,#bd713f 150%);box-shadow:0 16px 38px #17344e24}.eyebrow{margin:0 0 8px;color:#f0c89d;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.08}.hero p:last-child{max-width:720px;margin:14px 0 0;color:#e3edf4;font-size:17px}
+    .summary{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pill{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:14px}.pill strong{color:var(--blue)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:start}.card{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 28px #142d430d}.map-card{overflow:hidden}.map-head{padding:18px 22px 10px}.map-head h2,.game-head h2{margin:0;color:var(--blue);font-size:21px}.map-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.map-frame{display:block;width:100%;height:410px;border:0;background:#e6eef4}.map-foot{padding:12px 18px;color:var(--muted);font-size:13px}.map-foot a{color:var(--blue);font-weight:700}
+    .game{padding:clamp(20px,3vw,28px)}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.step{color:var(--muted);font-size:13px;font-weight:700}.progress{height:9px;margin:15px 0 20px;overflow:hidden;border-radius:99px;background:var(--pale)}.progress span{display:block;width:0;height:100%;border-radius:inherit;background:var(--orange);transition:width .25s}.topic{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:99px;background:var(--pale);color:var(--blue);font-size:12px;font-weight:800}.question{margin:0 0 15px;font-size:20px;line-height:1.35}.answers{display:grid;gap:9px}.answer{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}.answer:hover:not(:disabled),.answer:focus-visible:not(:disabled){border-color:var(--blue);background:#f5f8fb;transform:translateY(-1px)}.answer:disabled{cursor:default}.answer.correct{border-color:#8dc5a5;background:#edf8f0}.answer.wrong{border-color:#e3aaa4;background:#fff1ef}.feedback{min-height:74px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#f4f6f8;color:var(--muted)}.feedback.good{background:#edf8f0;color:#205b3a}.feedback.retry{background:#fff1ef;color:#81362f}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.primary,.secondary{min-height:44px;padding:10px 17px;border:0;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--orange);color:#fff}.primary:hover{background:#b85e24}.secondary{border:1px solid var(--line);background:#fff;color:var(--blue)}.secondary:hover{background:var(--pale)}.primary:disabled{opacity:.5;cursor:not-allowed}.result{padding:25px;border-radius:15px;background:linear-gradient(135deg,#edf4f8,#fff5ec);text-align:center}.result .number{display:block;color:var(--blue);font-size:48px;font-weight:900;line-height:1.1}.result h3{margin:8px 0;color:var(--blue)}.result p{color:var(--muted)}.note{margin-top:18px;padding:14px 16px;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;background:#fff5ec;color:#533722;font-size:14px}.sources{margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--muted);font-size:13px}.sources h2{margin:0 0 8px;color:var(--ink);font-size:15px}.sources a{color:var(--blue)}.hidden{display:none!important}
+    @media(max-width:780px){.layout{grid-template-columns:1fr}.map-frame{height:340px}.game{order:-1}}@media(max-width:480px){.page{width:calc(100% - 22px);padding-top:18px}.map-frame{height:300px}.game-head{align-items:flex-start;flex-direction:column}.question{font-size:18px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="Azerbaijao-Armenia.html">← Voltar ao tema do Grupo 13</a>
+    <header class="hero">
+      <p class="eyebrow">GeoConflitos · Missão de leitura geográfica</p>
+      <h1>Mapa em disputa</h1>
+      <p>Explore o Cáucaso do Sul, localize os lugares-chave e conecte fronteiras, rotas, recursos e deslocamentos. O objetivo é compreender a geografia humana do conflito, sem tratar a guerra como competição.</p>
+    </header>
+    <div class="summary" aria-label="Progresso do jogo">
+      <span class="pill">Missão: <strong id="stepLabel">pronto para começar</strong></span>
+      <span class="pill">Pontos: <strong id="scoreLabel">0</strong></span>
+      <span class="pill">Seu melhor resultado: <strong id="bestLabel">0</strong></span>
+    </div>
+    <div class="layout">
+      <section class="card map-card" aria-labelledby="mapTitle">
+        <div class="map-head"><h2 id="mapTitle">Mapa interativo</h2><p id="mapCaption">Cáucaso do Sul · entre os mares Negro e Cáspio</p></div>
+        <iframe id="mapFrame" class="map-frame" src="https://www.google.com/maps?q=South+Caucasus&z=6&output=embed" title="Google Maps do Cáucaso do Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-foot"><a id="mapLink" href="https://www.google.com/maps/search/?api=1&query=South+Caucasus" target="_blank" rel="noopener noreferrer">Abrir esta área no Google Maps ↗</a><br>O mapa mostra a geografia atual; as perguntas tratam também de acontecimentos históricos.</div>
+      </section>
+      <section class="card game" aria-labelledby="gameTitle">
+        <div class="game-head"><h2 id="gameTitle">Pronto para explorar?</h2><span class="step" id="stepCount">6 missões</span></div>
+        <div class="progress" aria-label="Progresso"><span id="progressBar"></span></div>
+        <div id="startPanel">
+          <span class="topic">Como jogar</span>
+          <p>Leia cada pista, escolha uma resposta e observe a área destacada no mapa. Cada resposta correta vale um ponto. Ao final, você verá seu resultado e links para conferir as fontes.</p>
+          <p class="note">O jogo diferencia fronteiras reconhecidas, experiências das populações e mudanças históricas. Um mapa político, sozinho, não explica todas as causas do conflito.</p>
+          <div class="actions"><button class="primary" id="startButton" type="button">Começar missão</button></div>
+        </div>
+        <div id="questionPanel" class="hidden" aria-live="polite">
+          <span class="topic" id="topicLabel"></span>
+          <h3 class="question" id="questionText"></h3>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" role="status">Escolha uma alternativa para revelar a explicação e localizar o ponto no mapa.</div>
+          <div class="actions"><button class="primary" id="nextButton" type="button" disabled>Próxima missão</button></div>
+        </div>
+        <div id="resultPanel" class="hidden" aria-live="polite"></div>
+      </section>
+    </div>
+    <aside class="sources">
+      <h2>Para continuar a pesquisa</h2>
+      <p><a href="Azerbaijao-Armenia.html">Voltar ao atlas do Grupo 13</a> · <a href="Azerbaijao-Armenia.html#texto">Ler o texto explicativo e as referências</a></p>
+      <p>O módulo humanitário usa o registro da OMS/ONU: 100.632 chegadas à Armênia entre 20 de setembro e 4 de outubro de 2023. Esse número é histórico, relativo àquele período.</p>
+    </aside>
+  </main>
+  <script>
+    (function(){
+      'use strict';
+      const missions=[
+        {topic:'Orientação regional',question:'O Cáucaso do Sul fica entre quais dois mares?',choices:['Mar Negro e Mar Cáspio','Mar Mediterrâneo e Mar Vermelho','Mar Adriático e Mar Egeu'],correct:0,explanation:'Isso mesmo. O Cáucaso do Sul está entre o Mar Negro, a oeste, e o Mar Cáspio, a leste. Observe a posição da Armênia e do Azerbaijão entre essas referências.',map:'South+Caucasus',zoom:6,caption:'Cáucaso do Sul · entre os mares Negro e Cáspio'},
+        {topic:'Localização e fronteiras',question:'Nagorno-Karabakh está dentro das fronteiras internacionalmente reconhecidas de qual país?',choices:['Armênia','Azerbaijão','Geórgia'],correct:1,explanation:'Nagorno-Karabakh é reconhecida internacionalmente como parte do Azerbaijão. A história da região e a composição de sua população ajudam a entender por que esse reconhecimento não encerra a análise do conflito.',map:'Nagorno-Karabakh',zoom:8,caption:'Nagorno-Karabakh · veja sua posição em relação à Armênia e ao Azerbaijão'},
+        {topic:'Conexões territoriais',question:'Qual corredor ligava Nagorno-Karabakh à Armênia?',choices:['Corredor de Lachin','Canal de Suez','Corredor de Zangezur'],correct:0,explanation:'O corredor de Lachin ligava a região à Armênia. Corredores e estradas podem ser decisivos para circulação de pessoas, abastecimento e acesso a serviços.',map:'Lachin+Corridor',zoom:9,caption:'Área de Lachin · ligação rodoviária histórica com a Armênia'},
+        {topic:'Recursos e rotas',question:'Qual combinação ajuda a explicar a importância econômica da região?',choices:['Petróleo e gás do Azerbaijão e rotas próximas ao Mar Cáspio','Café e acesso ao Oceano Atlântico','Carvão e controle do Canal do Panamá'],correct:0,explanation:'O petróleo e o gás do Azerbaijão, além das conexões do Mar Cáspio, dão relevância econômica às rotas regionais. Recursos ajudam a explicar interesses, mas não são uma causa única da disputa.',map:'Baku+Caspian+Sea',zoom:7,caption:'Baku e o Mar Cáspio · referência para energia e rotas'},
+        {topic:'Deslocamento humano',question:'Após a escalada de setembro de 2023, qual foi o principal destino das pessoas que deixaram Nagorno-Karabakh?',choices:['Armênia','Turquia','Irã'],correct:0,explanation:'Mais de 100 mil pessoas chegaram à Armênia em poucas semanas. A OMS/ONU registrou 100.632 chegadas até 4 de outubro de 2023. É um dado daquele êxodo, não uma estatística atual.',map:'Nagorno-Karabakh+to+Armenia',zoom:7,caption:'Nagorno-Karabakh e Armênia · contexto do deslocamento de 2023'},
+        {topic:'Leitura crítica do mapa',question:'O que um mapa político, sozinho, não consegue explicar?',choices:['A posição de países e mares','A experiência das populações, as causas políticas e os efeitos do conflito','A existência de fronteiras reconhecidas'],correct:1,explanation:'Um mapa ajuda a localizar fronteiras, rotas e lugares. Para compreender o conflito, também é preciso estudar história, reivindicações, decisões políticas, direitos e impactos sobre diferentes comunidades.',map:'South+Caucasus+Armenia+Azerbaijan',zoom:6,caption:'Cáucaso do Sul · relacione o espaço físico às histórias e experiências humanas'}
+      ];
+      const $=id=>document.getElementById(id);let current=0,score=0,answered=false;
+      const bestKey='geoconflitos_mapa_disputa_best_v1';let best=0;try{best=Number(localStorage.getItem(bestKey)||0)||0}catch(e){}$('bestLabel').textContent=best;
+      function setMap(m){$('mapFrame').src='https://www.google.com/maps?q='+m.map+'&z='+m.zoom+'&output=embed';$('mapFrame').title='Google Maps: '+m.caption;$('mapCaption').textContent=m.caption;$('mapLink').href='https://www.google.com/maps/search/?api=1&query='+m.map.replace(/\+/g,'%20')}
+      function render(){const m=missions[current];answered=false;$('stepLabel').textContent=(current+1)+' de '+missions.length;$('scoreLabel').textContent=score;$('stepCount').textContent='Missão '+(current+1)+' / '+missions.length;$('progressBar').style.width=(current/missions.length*100)+'%';$('topicLabel').textContent=m.topic;$('questionText').textContent=m.question;$('feedback').className='feedback';$('feedback').textContent='Escolha uma alternativa para revelar a explicação e localizar o ponto no mapa.';$('nextButton').disabled=true;$('nextButton').textContent=current===missions.length-1?'Ver resultado':'Próxima missão';const box=$('answers');box.replaceChildren();m.choices.forEach((label,index)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=label;b.addEventListener('click',()=>answer(index));box.appendChild(b)});setMap(m)}
+      function answer(index){if(answered)return;answered=true;const m=missions[current],buttons=[...$('answers').querySelectorAll('button')],correct=index===m.correct;if(correct)score++;buttons.forEach((b,i)=>{b.disabled=true;if(i===m.correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong')});$('scoreLabel').textContent=score;$('feedback').className='feedback '+(correct?'good':'retry');$('feedback').textContent=(correct?'Resposta correta. ':'Quase. A resposta certa é “'+m.choices[m.correct]+'”. ')+m.explanation;$('nextButton').disabled=false}
+      function finish(){ $('questionPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');$('progressBar').style.width='100%';$('stepLabel').textContent='concluído';let badge=score===6?'Leitor do território':score>=4?'Explorador do Cáucaso':'Primeiros passos';if(score>best){best=score;try{localStorage.setItem(bestKey,String(best))}catch(e){}$('bestLabel').textContent=best}const p=document.createElement('div');p.className='result';p.innerHTML='<span class="number">'+score+' / '+missions.length+'</span><h3>'+badge+'</h3><p>Você concluiu as seis missões. Releia as explicações, abra as fontes e continue a exploração no atlas.</p><div class="actions" style="justify-content:center"><button class="primary" id="replayButton" type="button">Jogar novamente</button><a class="secondary" href="Azerbaijao-Armenia.html" style="text-decoration:none">Voltar ao atlas</a></div>'; $('resultPanel').replaceChildren(p);$('replayButton').addEventListener('click',restart)}
+      function restart(){current=0;score=0;$('resultPanel').classList.add('hidden');$('questionPanel').classList.remove('hidden');render()}
+      $('startButton').addEventListener('click',()=>{$('startPanel').classList.add('hidden');$('questionPanel').classList.remove('hidden');render()});$('nextButton').addEventListener('click',()=>{if(!answered)return;if(current<missions.length-1){current++;render()}else finish()});
+    })();
+  </script>
+</body>
+</html>

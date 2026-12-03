@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça a localização, a história e os impactos do conflito de Nagorno-Karabakh.">
+  <title>Armênia e Azerbaijão — Nagorno-Karabakh | Grupo 13</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --fundo: #f3f5f8;
+      --texto: #172435;
+      --suave: #66758a;
+      --cartao: #fff;
+      --azul: #173f5f;
+      --azul-claro: #e6eef4;
+      --laranja: #d77935;
+      --borda: #dce3ea;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font: 16px/1.7 "Segoe UI", Arial, sans-serif;
+    }
+
+    .pagina {
+      width: min(960px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 30px 0 64px;
+    }
+
+    .voltar {
+      color: var(--suave);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .voltar:hover {
+      color: var(--azul);
+    }
+
+    .capa {
+      position: relative;
+      overflow: hidden;
+      margin: 22px 0 24px;
+      padding: clamp(28px, 6vw, 56px);
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(120deg, #142f49 0%, #245b77 66%, #c3743b 150%);
+      box-shadow: 0 16px 38px rgba(23, 52, 78, .16);
+    }
+
+    .capa::after {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      right: -90px;
+      bottom: -175px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      box-shadow: 0 0 0 30px rgba(255, 255, 255, .04), 0 0 0 64px rgba(255, 255, 255, .035);
+    }
+
+    .etiqueta {
+      margin: 0 0 10px;
+      color: #f0c89d;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.12;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 17px 0 0;
+      color: #e3edf4;
+      font-size: 17px;
+    }
+
+    .marcador {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 22px 0 20px;
+    }
+
+    .botoes button,
+    .botao-quiz {
+      min-height: 44px;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: #fff;
+      color: var(--texto);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .botoes button:hover,
+    .botoes button:focus-visible {
+      border-color: var(--azul);
+    }
+
+    .botoes button.ativo {
+      border-color: var(--azul);
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .botao-quiz {
+      border-color: var(--laranja);
+      background: var(--laranja);
+      color: #fff;
+    }
+
+    .botao-quiz:hover,
+    .botao-quiz:focus-visible {
+      background: #b85e24;
+    }
+
+    .conteudo {
+      display: none;
+    }
+
+    .conteudo.aberto {
+      display: block;
+    }
+
+    .cartao {
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      background: var(--cartao);
+      box-shadow: 0 10px 28px rgba(20, 45, 67, .06);
+    }
+
+    .cartao h2 {
+      margin: 0 0 14px;
+      color: var(--azul);
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    .cartao p {
+      margin: 0 0 14px;
+    }
+
+    .cartao p:last-child {
+      margin-bottom: 0;
+    }
+
+    .figura {
+      overflow: hidden;
+      margin: 20px 0;
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      background: #edf3f7;
+    }
+
+    .figura svg,
+    .figura img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figura iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: 0;
+    }
+
+    .figura figcaption {
+      padding: 9px 14px;
+      color: var(--suave);
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .destaque {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-left: 4px solid var(--laranja);
+      border-radius: 0 12px 12px 0;
+      background: #fff5ec;
+      color: #533722;
+    }
+
+    .linha-tempo {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .linha-tempo::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 16%;
+      right: 16%;
+      height: 4px;
+      border-radius: 4px;
+      background: #9cb7c8;
+    }
+
+    .linha-tempo li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .linha-tempo strong {
+      z-index: 1;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--azul);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .linha-tempo span {
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--azul-claro);
+    }
+
+    .referencias {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      color: var(--suave);
+      font-size: 13px;
+    }
+
+    .referencias h2 {
+      margin: 0 0 6px;
+      color: var(--texto);
+      font-size: 15px;
+    }
+
+    .referencias p {
+      margin: 5px 0;
+    }
+
+    .referencias a {
+      color: var(--azul);
+    }
+
+    footer {
+      margin-top: 22px;
+      color: var(--suave);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .pagina {
+        width: min(100% - 24px, 960px);
+        padding-top: 20px;
+      }
+
+      .botoes {
+        gap: 7px;
+      }
+
+      .botoes button,
+      .botao-quiz {
+        flex: 1 1 calc(50% - 7px);
+        text-align: center;
+      }
+
+      .linha-tempo {
+        grid-template-columns: repeat(3, minmax(190px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="pagina">
+    <a class="voltar" href="index.html">← Voltar aos temas</a>
+
+    <header class="capa">
+      <p class="etiqueta">Geografia · Grupo 13</p>
+      <h1>Armênia e Azerbaijão: o conflito de Nagorno-Karabakh</h1>
+      <p class="intro">Uma disputa territorial no Cáucaso do Sul, marcada por interesses nacionais, posição estratégica
+        e impactos profundos sobre a população.</p>
+      <span class="marcador">Cáucaso do Sul · Eurásia</span>
+    </header>
+
+    <nav class="botoes" aria-label="Assuntos do trabalho">
+      <button class="ativo" type="button" aria-selected="true" onclick="abrir('localizacao', this)">Onde acontece o
+        conflito</button>
+      <button type="button" aria-selected="false" onclick="abrir('historia', this)">Como surgiu o conflito</button>
+      <button type="button" aria-selected="false" onclick="abrir('atores', this)">Quem participa</button>
+      <button type="button" aria-selected="false" onclick="abrir('estrategia', this)">Quais interesses?</button>
+      <button type="button" aria-selected="false" onclick="abrir('impactos', this)">Quais os impactos?</button>
+      <button type="button" aria-selected="false" onclick="abrir('dados', this)">Dados e infográfico</button>
+      <button type="button" aria-selected="false" onclick="abrir('video', this)">Vídeo jornalístico</button>
+      <button type="button" aria-selected="false" onclick="abrir('texto', this)">Texto explicativo</button>
+      <a class="botao-quiz" href="jogo-mapa.html">Jogar: Mapa em disputa</a>
+      <a class="botao-quiz" href="Azerbaijao-Armenia.php">Fazer o quiz</a>
+    </nav>
+
+    <section class="conteudo aberto" id="localizacao" aria-labelledby="titulo-localizacao">
+      <article class="cartao">
+        <h2 id="titulo-localizacao">Onde acontece o conflito</h2>
+        <p>A Armênia e o Azerbaijão ficam no Cáucaso do Sul, região de transição entre a Europa Oriental e a Ásia
+          Ocidental. Nagorno-Karabakh é uma área montanhosa e sem saída para o mar, situada dentro das fronteiras
+          internacionalmente reconhecidas do Azerbaijão.</p>
+        <p>O nome armênio usado para a região é Artsakh. A capital da Armênia é Yerevan (também chamada Erevã), e a
+          capital do Azerbaijão é Baku, às margens do Mar Cáspio.</p>
+        <figure class="figura">
+          <iframe src="https://www.google.com/maps?q=39.82%2C46.75&z=7&output=embed"
+            title="Mapa interativo de Nagorno-Karabakh, no Cáucaso do Sul" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+          </iframe>
+          <figcaption>Mapa interativo do Google Maps, centralizado na região de Nagorno-Karabakh. Use os controles para
+            aproximar e explorar os países vizinhos.</figcaption>
+        </figure>
+        <div class="destaque"><strong>Geografia política:</strong> o Azerbaijão faz fronteira com Armênia, Geórgia,
+          Rússia e Irã, além de ter o exclave de Nakhchivan. A Armênia faz fronteira com Azerbaijão, Geórgia, Turquia e
+          Irã.</div>
+      </article>
+    </section>
+
+    <section class="conteudo" id="historia" aria-labelledby="titulo-historia">
+      <article class="cartao">
+        <h2 id="titulo-historia">Como surgiu o conflito</h2>
+        <p>A disputa se intensificou no fim da União Soviética, quando a população de maioria armênia de
+          Nagorno-Karabakh buscou separar a região do Azerbaijão soviético. A primeira guerra terminou com um
+          cessar-fogo em 1994, mas sem um acordo definitivo sobre o território e seu status.</p>
+        <p>Em 2020, Armênia e Azerbaijão travaram uma nova guerra de seis semanas. Um cessar-fogo mediado pela Rússia entrou em vigor em 9 de novembro daquele ano.</p>
+        <p><strong>Nacionalismo:</strong> narrativas nacionais ligam identidade, memória histórica e território; ambas as sociedades guardam lembranças de violência, perdas e deslocamentos. Essas memórias ajudam a explicar a mobilização política, mas não justificam violência contra civis.</p>
+        <p><strong>Religião:</strong> a maioria dos armênios pertence à Igreja Apostólica Armênia, cristã, enquanto a maioria dos azerbaijanos é muçulmana xiita. A religião compõe identidades culturais, mas não explica sozinha o conflito, que é principalmente territorial, político e nacional — não uma guerra religiosa simples.</p>
+        <p>Em 2023, o Azerbaijão retomou o controle de Nagorno-Karabakh após uma ofensiva, e quase toda a população armênia local partiu para a Armênia. Em 8 de agosto de 2025, os governos assinaram uma declaração política e rubricaram o texto de um acordo de paz. Até agosto de 2026, segundo o governo armênio, o tratado aguardava assinatura formal e ratificação; portanto, a rubrica não significa que a normalização esteja concluída.</p>
+        <ul class="linha-tempo">
+          <li><strong>1988–1994</strong><span>Escalada da disputa e primeira guerra; cessar-fogo em 1994.</span></li>
+          <li><strong>2020</strong><span>Nova guerra de seis semanas e acordo de cessar-fogo em novembro.</span></li>
+          <li><strong>2023</strong><span>Nova ofensiva azerbaijana e deslocamento em massa de moradores armênios da
+              região.</span></li>
+          <li><strong>2025</strong><span>Declaração de Washington e rubrica do texto de paz; normalização ainda depende de etapas formais.</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="conteudo" id="atores" aria-labelledby="titulo-atores">
+      <article class="cartao">
+        <h2 id="titulo-atores">Quem participa</h2>
+        <p>Os principais Estados envolvidos são a Armênia e o Azerbaijão. Por décadas, Nagorno-Karabakh foi habitada
+          majoritariamente por armênios étnicos e controlada por autoridades separatistas locais, embora a comunidade
+          internacional reconhecesse a região como parte do Azerbaijão.</p>
+        <p>O Azerbaijão reivindica a integridade de seu território. Entre os armênios de Nagorno-Karabakh, as
+          preocupações incluíam segurança, identidade e autodeterminação. A disputa combina fronteiras e soberania com a
+          proteção de comunidades e as consequências de deslocamentos ocorridos em diferentes períodos.</p>
+        <p>Além dos governos, participaram autoridades separatistas locais e forças armadas. Rússia mediou cessar-fogos e manteve forças de paz após 2020; Turquia apoiou o Azerbaijão; o Grupo de Minsk da OSCE atuou por décadas como mediador; União Europeia enviou missão civil de monitoramento na fronteira; e Estados Unidos sediaram a declaração política de 2025. Esses papéis mudaram ao longo do tempo e não significam que todos tenham o mesmo interesse.</p>
+        <figure class="figura">
+          <img src="imagens_azerbaijao-armenia\atores.svg" alt="Arm&#xEA;nia, Azerbaij&#xE3;o e moradores de Nagorno-Karabakh" loading="lazy">
+          <figcaption>A disputa envolve Estados, autoridades locais e comunidades que vivem na região.</figcaption>
+        </figure>
+        <div class="destaque">A região também é chamada de Artsakh por armênios. Usar os nomes com contexto ajuda a
+          compreender as diferentes identidades e reivindicações envolvidas.</div>
+      </article>
+    </section>
+
+    <section class="conteudo" id="estrategia" aria-labelledby="titulo-estrategia">
+      <article class="cartao">
+        <h2 id="titulo-estrategia">Quais interesses?</h2>
+        <p>O Cáucaso do Sul funciona como corredor de transporte entre áreas produtoras de energia do Mar Cáspio e
+          mercados europeus. Oleodutos e gasodutos passam nas proximidades de zonas de tensão, por isso a estabilidade
+          regional também importa para a segurança energética.</p>
+        <p>Os recursos naturais são distribuídos de forma desigual: o Azerbaijão tem grandes reservas de petróleo e gás
+          natural no Mar Cáspio; a economia armênia inclui a extração de cobre, molibdênio e ouro. Nagorno-Karabakh
+          também tem áreas agrícolas, recursos hídricos e depósitos minerais.</p>
+        <figure class="figura">
+          <img src="imagens_azerbaijao-armenia\interesses-estrategicos.svg" alt="Rotas de energia entre o Mar C&#xE1;spio e os mercados europeus" loading="lazy">
+          <figcaption>Ilustração simplificada das rotas energéticas; não representa um gasoduto específico.</figcaption>
+        </figure>
+        <div class="destaque">A posição geográfica e as rotas de energia aumentam o interesse de outros países e tornam
+          a estabilidade do Cáucaso do Sul relevante para além da região.</div>
+      </article>
+    </section>
+
+    <section class="conteudo" id="impactos" aria-labelledby="titulo-impactos">
+      <article class="cartao">
+        <h2 id="titulo-impactos">Quais os impactos?</h2>
+        <p>As guerras e as mudanças de controle territorial provocaram mortes, perdas materiais e deslocamentos forçados
+          de armênios e azerbaijanos em diferentes momentos. O efeito humano do conflito continua sendo uma parte
+          central de sua história.</p>
+        <p>Depois da escalada de setembro de 2023, mais de 100 mil pessoas chegaram à Armênia vindas de
+          Nagorno-Karabakh. A chegada repentina gerou necessidades urgentes de moradia, assistência e acesso a serviços.
+        </p>
+        <p>O conflito também prejudicou moradia, educação, emprego, comércio e infraestrutura. Mudanças no controle de terras, abandono de casas, acesso limitado a água e serviços e riscos de minas e munições não detonadas afetam a recuperação. Civis de ambos os países foram deslocados em diferentes fases; por isso, os impactos não se resumem a um único grupo ou episódio.</p>
+        <figure class="figura">
+          <img src="imagens_azerbaijao-armenia\impactos.svg" alt="Deslocamento de moradores de Nagorno-Karabakh para a Arm&#xEA;nia em 2023" loading="lazy">
+          <figcaption>O deslocamento de 2023 exigiu acolhimento, moradia e assistência humanitária.</figcaption>
+        </figure>
+        <div class="destaque"><strong>O dado é de 2023:</strong> o ACNUR registrou 100.632 refugiados que haviam chegado
+          à Armênia até outubro daquele ano. Esse número descreve aquele momento da crise.</div>
+      </article>
+    </section>
+
+    <section class="conteudo" id="texto" aria-labelledby="titulo-texto"><article class="cartao">
+      <h2 id="titulo-texto">Texto explicativo: fronteira, identidade e poder</h2>
+      <p>Armênia e Azerbaijão estão no Cáucaso do Sul, entre o Mar Negro e o Mar Cáspio. Nagorno-Karabakh é uma região montanhosa, sem litoral, localizada dentro das fronteiras internacionalmente reconhecidas do Azerbaijão. Sua história recente ficou marcada pela coexistência de duas reivindicações: a soberania territorial do Azerbaijão e a busca de segurança e autodeterminação da população local, majoritariamente armênia até 2023.</p>
+      <p>Durante o período soviético, Nagorno-Karabakh recebeu autonomia administrativa dentro da República Socialista Soviética do Azerbaijão. Em 1988, autoridades locais pediram sua incorporação à Armênia. A crise ocorreu quando a União Soviética se enfraquecia e nacionalismos mobilizavam comunidades em torno de língua, pertencimento, memória e território. A dissolução soviética transformou a tensão em guerra entre 1988 e 1994. O cessar-fogo deixou a região sob controle de autoridades armênias de facto, embora a comunidade internacional a reconhecesse como parte do Azerbaijão. A guerra também expulsou e deslocou centenas de milhares de armênios e azerbaijanos, em diferentes momentos e direções.</p>
+      <p>Religião faz parte das identidades: a maioria dos armênios é cristã apostólica e a maioria dos azerbaijanos é muçulmana xiita. Porém, resumir o conflito a uma disputa entre cristãos e muçulmanos distorce suas causas. As fronteiras, o colapso de um Estado multinacional, a segurança, o controle político e as narrativas nacionalistas são centrais. A religião não determina de forma automática as alianças: interesses estatais, energia, transporte e segurança também influenciam as relações com Rússia, Turquia, Irã, União Europeia e Estados Unidos.</p>
+      <p>Em 2020, uma nova guerra de seis semanas alterou o controle de territórios e terminou com cessar-fogo mediado pela Rússia. Em 2022 e 2023, o acesso pela estrada de Lachin foi restringido por meses, agravando a crise humanitária. Em setembro de 2023, uma ofensiva do Azerbaijão levou à dissolução das autoridades separatistas locais e ao êxodo de quase toda a população armênia da região. A Organização Mundial da Saúde registrou 100.632 chegadas à Armênia entre 20 de setembro e 4 de outubro. É um dado de emergência humanitária daquele período, não uma estimativa atual.</p>
+      <p>A região também tem valor estratégico. Oleodutos e gasodutos levam recursos do Mar Cáspio a mercados externos; estradas ligam países e fronteiras. O Azerbaijão é produtor de petróleo e gás, enquanto a Armênia depende de rotas terrestres mais limitadas por sua geografia e por fronteiras fechadas. Recursos, contudo, não explicam sozinhos as guerras: disputas de soberania, segurança e identidade se combinam com interesses econômicos.</p>
+      <p>Em agosto de 2025, Armênia e Azerbaijão assinaram uma declaração conjunta em Washington e rubricaram o texto de um acordo de paz. A rubrica indica concordância sobre o texto, mas não substitui assinatura e ratificação. Assim, a questão norteadora permanece atual: memórias históricas e reivindicações nacionalistas continuam influenciando a política, enquanto uma paz duradoura depende de segurança, delimitação de fronteiras, direitos das pessoas deslocadas e confiança entre as sociedades.</p>
+    </article></section>
+
+    <section class="conteudo" id="dados" aria-labelledby="titulo-dados"><article class="cartao">
+      <h2 id="titulo-dados">Dados e infográfico</h2>
+      <p><strong>100.632 pessoas</strong> chegaram à Armênia vindas de Nagorno-Karabakh entre 20 de setembro e 4 de outubro de 2023, segundo a OMS/ONU. Antes da ofensiva, a população local era estimada em cerca de 120 mil pessoas. A comparação mostra a escala do êxodo; são dados de fontes e datas diferentes, por isso a barra é aproximada.</p>
+      <figure class="figura"><svg viewBox="0 0 760 290" role="img" aria-labelledby="graf-t graf-d"><title id="graf-t">Deslocamento em 2023</title><desc id="graf-d">Comparação aproximada entre cem mil seiscentas e trinta e duas chegadas à Armênia e população anterior estimada em cento e vinte mil.</desc><rect width="760" height="290" fill="#f7f8f8"/><text x="36" y="42" font-family="Arial" font-size="20" fill="#173f5f" font-weight="700">Nagorno-Karabakh: escala do êxodo de 2023</text><text x="36" y="87" font-family="Arial" font-size="15" fill="#53677b">Chegadas à Armênia (20 set. – 4 out. 2023)</text><rect x="36" y="102" width="650" height="48" rx="10" fill="#e6eef4"/><rect x="36" y="102" width="545" height="48" rx="10" fill="#d77935"/><text x="52" y="134" font-family="Arial" font-size="21" fill="white" font-weight="700">100.632</text><text x="36" y="194" font-family="Arial" font-size="15" fill="#53677b">População estimada antes da ofensiva</text><rect x="36" y="209" width="650" height="48" rx="10" fill="#173f5f"/><text x="52" y="241" font-family="Arial" font-size="21" fill="white" font-weight="700">~120.000</text><text x="36" y="278" font-family="Arial" font-size="12" fill="#66758a">Fontes: OMS/ONU (5 out. 2023); AP (set. 2023). Escala aproximada.</text></svg><figcaption>O número de chegadas registrado em duas semanas foi próximo da população total estimada da região antes da ofensiva.</figcaption></figure>
+      <h3>Linha do tempo — oito acontecimentos</h3><ol><li><strong>1923:</strong> Nagorno-Karabakh torna-se região autônoma dentro da república soviética do Azerbaijão.</li><li><strong>20 fev. 1988:</strong> autoridades da região pedem transferência para a Armênia.</li><li><strong>1991:</strong> Armênia e Azerbaijão conquistam independência com o fim da União Soviética; a disputa se intensifica.</li><li><strong>1992–1994:</strong> primeira guerra em larga escala e deslocamentos de civis.</li><li><strong>12 maio 1994:</strong> cessar-fogo encerra os principais combates, sem acordo final sobre o status.</li><li><strong>27 set. – 9 nov. 2020:</strong> nova guerra de seis semanas termina com cessar-fogo mediado pela Rússia.</li><li><strong>19–20 set. 2023:</strong> ofensiva azerbaijana; cessar-fogo e êxodo de mais de 100 mil pessoas para a Armênia.</li><li><strong>8 ago. 2025:</strong> declaração de Washington e rubrica do texto de acordo de paz; assinatura e ratificação permanecem necessárias.</li></ol>
+      <h3>Mapa comentado e recursos</h3><p>O mapa interativo na seção de localização mostra o Cáucaso do Sul entre os mares Negro e Cáspio. Nagorno-Karabakh está dentro das fronteiras internacionalmente reconhecidas do Azerbaijão; a Armênia fica a oeste. O relevo é montanhoso e a região não tem saída para o mar. O corredor de Lachin ligava a região à Armênia. Petróleo e gás do Azerbaijão, minerais como cobre e molibdênio na Armênia, água e rotas comerciais ajudam a explicar a importância regional. Para o mapa comentado final, compare três camadas: fronteiras políticas atuais; relevo; e área disputada/controle em períodos históricos, com legenda e fonte.</p>
+    </article></section>
+
+    <section class="conteudo" id="video" aria-labelledby="titulo-video"><article class="cartao">
+      <h2 id="titulo-video">Roteiro para vídeo jornalístico — cerca de 2min30s</h2>
+      <p><strong>[0:00–0:20 | mapa do Cáucaso]</strong> Entre o Mar Negro e o Mar Cáspio, Armênia e Azerbaijão disputam há décadas o futuro de Nagorno-Karabakh. A região montanhosa fica dentro das fronteiras reconhecidas do Azerbaijão e foi habitada majoritariamente por armênios até 2023.</p>
+      <p><strong>[0:20–0:55 | linha do tempo]</strong> Em 1923, a União Soviética estabeleceu ali uma região autônoma dentro do Azerbaijão soviético. Em 1988, autoridades locais pediram sua transferência para a Armênia. Com o fim da União Soviética, a tensão virou guerra. O cessar-fogo de 1994 interrompeu os combates, mas não resolveu a disputa territorial. Uma nova guerra aconteceu em 2020.</p>
+      <p><strong>[0:55–1:25 | mapa e imagens da região]</strong> Nacionalismo, identidade e memórias de violência alimentam reivindicações concorrentes. A maioria armênia é cristã apostólica; a maioria azerbaijana é muçulmana xiita. Mas especialistas alertam: reduzir o conflito a uma guerra religiosa esconde suas causas territoriais e políticas. Civis de ambos os lados sofreram perdas e deslocamentos em diferentes momentos.</p>
+      <p><strong>[1:25–1:55 | gráfico na tela]</strong> Em setembro de 2023, o Azerbaijão retomou o controle da região após uma ofensiva. Mais de 100 mil pessoas chegaram à Armênia em poucas semanas. A ONU registrou 100.632 chegadas até 4 de outubro. Esse dado revela a dimensão humanitária daquele êxodo, não uma estatística atual.</p>
+      <p><strong>[1:55–2:25 | declaração diplomática e encerramento]</strong> Em agosto de 2025, os dois governos rubricaram um texto de acordo de paz e assinaram uma declaração conjunta. A rubrica foi um passo diplomático, mas o tratado ainda depende de assinatura e ratificação. Como transformar o fim dos combates em segurança, direitos e convivência para as pessoas da região? Reportagem do Grupo 13 para o GeoConflitos.</p>
+      <p><strong>Produção:</strong> usar narração dos quatro integrantes, mapa com legenda, gráfico com fonte e imagens licenciadas/créditos na tela. O texto está pronto para gravação e edição no vídeo de 2–3 minutos.</p>
+    </article></section>
+
+    <aside class="referencias" aria-label="Referências">
+      <h2>Referências</h2>
+      <p>Conteúdo geográfico baseado no material de pesquisa enviado pelo Grupo 13 e no slide sobre Armênia, Azerbaijão
+        e Nagorno-Karabakh.</p>
+      <p><a
+          href="https://www.consilium.europa.eu/en/press/press-releases/2020/11/19/nagorno-karabakh-declaration-by-the-high-representative-on-behalf-of-the-european-union/pdf"
+          target="_blank" rel="noopener noreferrer">União Europeia — declaração sobre o cessar-fogo de 2020</a></p>
+      <p><a href="https://www.unhcr.org/am/sites/am/files/legacy-pdf/Armenia-Operational-Update-17-October-2023.pdf"
+          target="_blank" rel="noopener noreferrer">ACNUR — atualização da situação de refugiados, outubro de 2023</a>
+      </p>
+      <p><a href="https://www.everycrsreport.com/reports/R46651.html" target="_blank" rel="noopener noreferrer">Congressional Research Service — história e disputa territorial</a></p>
+      <p><a href="https://rsis.edu.sg/rsis-publication/rsis/nagorno-karabakh-conflict-a-religious-strife/" target="_blank" rel="noopener noreferrer">RSIS — análise do papel da religião</a></p>
+      <p><a href="https://www.who.int/europe/publications/i/item/WHO-EURO-2023-8251-48023-71133-eng" target="_blank" rel="noopener noreferrer">OMS/ONU — chegadas e resposta humanitária de 2023</a></p>
+      <p><a href="https://www.consilium.europa.eu/en/press/press-releases/2025/08/08/armeniaazerbaijan-statement-by-the-high-representative-on-behalf-of-the-european-union-on-the-initialling-of-the-armenia-azerbaijan-peace-treaty/pdf/" target="_blank" rel="noopener noreferrer">União Europeia — rubrica do texto de paz, 2025</a></p>
+      <p><a href="https://www.primeminister.am/en/statements-and-messages/item/2026/08/08/Nikol-Pashinyan-messag/" target="_blank" rel="noopener noreferrer">Governo da Armênia — situação do acordo no primeiro aniversário, agosto de 2026</a></p>
+    </aside>
+
+    <footer>Trabalho de Geografia · Grupo 13</footer>
+  </main>
+
+  <script>
+    function abrir(id, botao) {
+      document.querySelectorAll('.conteudo').forEach(function (secao) {
+        secao.classList.remove('aberto');
+      });
+      document.querySelectorAll('.botoes button').forEach(function (item) {
+        item.classList.remove('ativo');
+        item.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById(id).classList.add('aberto');
+      botao.classList.add('ativo');
+      botao.setAttribute('aria-selected', 'true');
+    }
+  </script>
+</body>
+
+</html>

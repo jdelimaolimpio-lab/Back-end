@@ -1,13 +1,14 @@
 <?php
 
-include "config/conexao.php";
+include "config/conexao.php"; // Carrega a conexão com o banco de dados.
 
+// $_GET lê o termo de pesquisa da URL; ?? usa texto vazio caso ele não tenha sido enviado.
 $pesquisa = $_GET["pesquisa"] ?? "";
 
 $sql = "SELECT * FROM tb_produtos
         WHERE nome LIKE '%$pesquisa%'";
         
-$resultado = $conexao->query($sql);
+$resultado = $conexao->query($sql); // query() executa a busca dos produtos no banco.
 
 ?>
 <!DOCTYPE html>
@@ -43,12 +44,15 @@ $resultado = $conexao->query($sql);
                 <th>Quantidade</th>
                 <th>Ação</th>
             </tr>
-            <?php while($produto = $resultado->fetch(PDO::FETCH_ASSOC)){ ?>
+            <?php // while percorre os resultados; fetch pega um produto por vez em formato associativo.
+            while($produto = $resultado->fetch(PDO::FETCH_ASSOC)){ ?>
             <tr>
+                <!-- echo imprime os dados do produto atual nas células da tabela. -->
                 <td><?php echo $produto["id"]; ?></td>
                 <td>
 
-                <?php if ($produto["imagem"]): ?>
+                <?php // if verifica se há imagem; else mostra o texto alternativo.
+                if ($produto["imagem"]): ?>
                     <img width="70px" src="uploads/<?=$produto["imagem"] ?>">
                     <?php else: ?>
                         <span>Sem imagem</span>

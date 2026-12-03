@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha de Contato - Protótipo</title>
+<style>
+  /* ===== CSS básico ===== */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px;
+    background: #14171c; color: #e6e6e6;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  #app { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: flex-start; }
+  canvas {
+    background: #1d2229; border: 2px solid #343b46; border-radius: 6px;
+    max-width: 100%; height: auto; cursor: pointer;
+  }
+  #panel {
+    width: 290px; background: #1d2229; border: 2px solid #343b46;
+    border-radius: 6px; padding: 14px; font-size: 14px;
+  }
+  #panel h1 { font-size: 18px; margin: 0 0 4px; letter-spacing: 2px; color: #ffd54f; }
+  #panel h2 { font-size: 12px; text-transform: uppercase; color: #8b96a5; margin: 14px 0 6px; letter-spacing: 1px; }
+  .sub { color: #8b96a5; font-size: 12px; margin-bottom: 10px; }
+  .stat { display: flex; justify-content: space-between; padding: 2px 0; }
+  .stat b { color: #fff; }
+  .big { font-size: 28px; font-weight: bold; color: #ffd54f; text-align: center; }
+  .A { color: #ef6b6b; } .B { color: #6b95f0; }
+  button, select {
+    background: #2d3541; color: #eee; border: 1px solid #4a5463;
+    padding: 7px 10px; border-radius: 4px; font-size: 14px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #3a4554; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  #endTurnBtn { width: 100%; margin-top: 10px; font-weight: bold; background: #2f5d3a; }
+  #log { height: 130px; overflow-y: auto; background: #14171c; border-radius: 4px; padding: 6px; font-size: 12px; line-height: 1.4; }
+  #log div { border-bottom: 1px solid #222a33; padding: 1px 0; }
+  .legend span { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .help { font-size: 12px; color: #aab3bf; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="board" width="900" height="540"></canvas>
+
+  <!-- Painel de UI (HTML sobreposto ao lado do canvas) -->
+  <aside id="panel">
+    <h1>LINHA DE CONTATO</h1>
+    <div class="sub">Protótipo tático por turnos — Cáucaso</div>
+
+    <div class="stat"><span>Você joga como</span>
+      <select id="factionSelect">
+        <option value="B">Facção B (Atacante)</option>
+        <option value="A">Facção A (Defensora)</option>
+      </select>
+    </div>
+    <button id="restartBtn" style="width:100%;margin-top:6px">Reiniciar partida</button>
+
+    <h2>Cessar-Fogo em</h2>
+    <div class="big" id="ceasefire">15</div>
+    <div class="sub" style="text-align:center">turnos (rodadas)</div>
+
+    <h2>Situação</h2>
+    <div class="stat"><span>Turno atual</span><b id="turnLabel">-</b></div>
+    <div class="stat"><span>Rodada</span><b id="roundLabel">1</b></div>
+    <div class="stat"><span>Pontos A</span><b class="A" id="scoreA">0</b></div>
+    <div class="stat"><span>Pontos B</span><b class="B" id="scoreB">0</b></div>
+
+    <h2>Unidade selecionada</h2>
+    <div id="selInfo" class="help">Nenhuma</div>
+
+    <button id="endTurnBtn">Encerrar turno (Espaço)</button>
+
+    <h2>Registro</h2>
+    <div id="log"></div>
+
+    <h2>Legenda</h2>
+    <div class="legend help">
+      <div><span style="background:#4a4a4a"></span>Montanha (custo 2, Def +2)</div>
+      <div><span style="background:#a6dc96"></span>Vale/Estrada (custo 1, Def 0)</div>
+      <div><span style="background:#9bd6f2"></span>Ponto Estratégico ★ (custo 1, Def +1)</div>
+      <div>I = Infantaria · D = Drone · B = Blindado</div>
+    </div>
+
+    <h2>Controles</h2>
+    <div class="help">
+      <b>Clique esq.</b> em unidade sua: seleciona<br>
+      <b>Clique esq.</b> em hex amarelo: move<br>
+      <b>Clique dir.</b> em inimigo vizinho: ataca<br>
+      <b>Esc</b>: desseleciona
+    </div>
+  </aside>
+</div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+ *  LINHA DE CONTATO — protótipo de wargame tático em hexágonos
+ *  Stack: HTML5 Canvas + JavaScript puro (ES6 classes)
+ * ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ * 1. CONFIGURAÇÃO E DADOS ESTÁTICOS
+ * ------------------------------------------------------------------- */
+const CONFIG = {
+  COLS: 15,
+  ROWS: 10,
+  HEX_SIZE: 32,          // raio do hexágono (centro -> vértice)
+  MARGIN: 20,
+  CEASEFIRE_START: 15,   // turnos (rodadas) até o cessar-fogo
+  AI_DELAY: 350,         // ms entre ações da IA (para dar para acompanhar)
+  AI_MIN_WIN_CHANCE: 0.5 // a IA só ataca se a chance de vitória for >= isto
+};
+
+// Facções
+const FACTIONS = {
+  A: { id: 'A', name: 'Facção A (Defensora)', short: 'A', color: '#d64545' },
+  B: { id: 'B', name: 'Facção B (Atacante)',  short: 'B', color: '#3b6fe0' }
+};
+const otherFaction = f => (f === 'A' ? 'B' : 'A');
+
+// Tipos de terreno
+const TERRAINS = {
+  M: { key: 'M', name: 'Montanha',                 color: '#4a4a4a', moveCost: 2, defBonus: 2, strategic: false },
+  V: { key: 'V', name: 'Vale/Estrada',             color: '#a6dc96', moveCost: 1, defBonus: 0, strategic: false },
+  C: { key: 'C', name: 'Ponto Estratégico/Cidade', color: '#9bd6f2', moveCost: 1, defBonus: 1, strategic: true  }
+};
+
+// Mapa estático 15x10 (M = montanha, V = vale, C = cidade/ponto estratégico).
+// Cada string é uma linha (row); cada caractere é uma coluna (col).
+const MAP_LAYOUT = [
+  'VVMMVVVVVMMVVVV',
+  'VMMMVVCVVMMMVVV',
+  'VVMVVVVVVVMVVCV',
+  'VVVVCVMMVVVVVVV',
+  'VMVVVVMMMVVMVCV',
+  'VMMVVVVMVVCVMMV',
+  'VVVVVCVVVVVVMMV',
+  'VVMVVVVVMVVVVVV',
+  'VMMMVVVCVVMMVVV',
+  'VVMVVVVVVVMMVVV'
+];
+
+// Utilidades
+const key = (c, r) => `${c},${r}`;
+const rollDie = () => 1 + Math.floor(Math.random() * 6);   // d6
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+/* ---------------------------------------------------------------------
+ * 2. MAPA HEXAGONAL
+ *    Grid "pointy-top" com coordenadas offset "odd-r"
+ *    (linhas ímpares deslocadas meio hexágono para a direita).
+ * ------------------------------------------------------------------- */
+
+/** Um hexágono do mapa. */
+class Tile {
+  constructor(col, row, terrain) {
+    this.col = col;
+    this.row = row;
+    this.terrain = terrain;
+    this.owner = null; // facção que controla (só relevante para pontos estratégicos)
+  }
+  get strategic() { return this.terrain.strategic; }
+}
+
+/** Grid hexagonal: matemática de coordenadas, vizinhança, distância e desenho. */
+class HexGrid {
+  constructor(cols, rows, size, layout, margin) {
+    this.cols = cols;
+    this.rows = rows;
+    this.size = size;
+    this.w = Math.sqrt(3) * size;               // largura de um hexágono
+    this.origin = { x: margin + this.w / 2, y: margin + size };
+    this.tiles = [];
+    for (let r = 0; r < rows; r++) {
+      const line = [];
+      for (let c = 0; c < cols; c++) line.push(new Tile(c, r, TERRAINS[layout[r][c]]));
+      this.tiles.push(line);
+    }
+  }
+
+  inBounds(c, r) { return c >= 0 && r >= 0 && c < this.cols && r < this.rows; }
+  get(c, r) { return this.inBounds(c, r) ? this.tiles[r][c] : null; }
+  allTiles() { return this.tiles.flat(); }
+
+  /** Vizinhos (6 direções) em coordenadas offset odd-r. */
+  neighbors(c, r) {
+    const dirs = (r & 1)
+      ? [[+1, 0], [+1, -1], [0, -1], [-1, 0], [0, +1], [+1, +1]]   // linha ímpar
+      : [[+1, 0], [0, -1], [-1, -1], [-1, 0], [-1, +1], [0, +1]];  // linha par
+    const out = [];
+    for (const [dc, dr] of dirs) {
+      const t = this.get(c + dc, r + dr);
+      if (t) out.push(t);
+    }
+    return out;
+  }
+
+  /** Offset -> cúbicas (para calcular distância). */
+  toCube(c, r) {
+    const x = c - (r - (r & 1)) / 2;
+    const z = r;
+    return { x, y: -x - z, z };
+  }
+
+  /** Distância em hexágonos entre duas posições {col,row}. */
+  distance(a, b) {
+    const ca = this.toCube(a.col, a.row), cb = this.toCube(b.col, b.row);
+    return Math.max(Math.abs(ca.x - cb.x), Math.abs(ca.y - cb.y), Math.abs(ca.z - cb.z));
+  }
+
+  /** Centro do hexágono em pixels. */
+  center(c, r) {
+    return {
+      x: this.origin.x + this.w * (c + 0.5 * (r & 1)),
+      y: this.origin.y + this.size * 1.5 * r
+    };
+  }
+
+  /** Pixel -> hexágono (arredondamento em coordenadas cúbicas). Retorna Tile ou null. */
+  pixelToHex(px, py) {
+    const x = px - this.origin.x, y = py - this.origin.y;
+    const q = (Math.sqrt(3) / 3 * x - y / 3) / this.size;
+    const r = (2 / 3 * y) / this.size;
+    let fx = q, fz = r, fy = -fx - fz;
+    let rx = Math.round(fx), ry = Math.round(fy), rz = Math.round(fz);
+    const dx = Math.abs(rx - fx), dy = Math.abs(ry - fy), dz = Math.abs(rz - fz);
+    if (dx > dy && dx > dz) rx = -ry - rz;
+    else if (dy > dz) ry = -rx - rz;
+    else rz = -rx - ry;
+    const row = rz;
+    const col = rx + (rz - (rz & 1)) / 2;
+    return this.get(col, row);
+  }
+
+  /** Vértices do hexágono (pointy-top). */
+  corners(cx, cy, size = this.size) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI / 180 * (60 * i - 30);
+      pts.push({ x: cx + size * Math.cos(a), y: cy + size * Math.sin(a) });
+    }
+    return pts;
+  }
+
+  /** Traça o caminho do hexágono no contexto. */
+  path(ctx, cx, cy, size = this.size) {
+    const p = this.corners(cx, cy, size);
+    ctx.beginPath();
+    ctx.moveTo(p[0].x, p[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(p[i].x, p[i].y);
+    ctx.closePath();
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 3. UNIDADES (Guerra Assimétrica)
+ * ------------------------------------------------------------------- */
+
+/** Classe base de unidade. */
+class Unit {
+  constructor({ faction, col, row, name, symbol, move, attack, defense,
+                ignoresTerrainCost = false, flying = false, forbidden = [] }) {
+    this.faction = faction;
+    this.col = col;
+    this.row = row;
+    this.name = name;
+    this.symbol = symbol;
+    this.move = move;
+    this.attack = attack;
+    this.defense = defense;
+    this.ignoresTerrainCost = ignoresTerrainCost; // custo fixo 1 por hex
+    this.flying = flying;                         // pode sobrevoar outras unidades
+    this.forbidden = forbidden;                   // chaves de terreno proibidas
+    this.hasMoved = false;
+    this.hasAttacked = false;
+  }
+  get color() { return FACTIONS[this.faction].color; }
+  canEnter(terrain) { return !this.forbidden.includes(terrain.key); }
+  stepCost(terrain) { return this.ignoresTerrainCost ? 1 : terrain.moveCost; }
+  resetTurn() { this.hasMoved = false; this.hasAttacked = false; }
+  get label() { return `${this.name} (${this.faction})`; }
+}
+
+/** Facção A: lenta, mas muito resistente. */
+class EntrenchedInfantry extends Unit {
+  constructor(col, row) {
+    super({ faction: 'A', col, row, name: 'Infantaria Entrincheirada', symbol: 'I',
+            move: 1, attack: 2, defense: 4 });
+  }
+}
+
+/** Facção B: rápido e fraco; ignora o custo de terreno e sobrevoa unidades. */
+class AttackDrone extends Unit {
+  constructor(col, row) {
+    super({ faction: 'B', col, row, name: 'Drone de Ataque', symbol: 'D',
+            move: 4, attack: 4, defense: 1, ignoresTerrainCost: true, flying: true });
+  }
+}
+
+/** Facção B: equilibrado, mas não entra em montanhas. */
+class Armored extends Unit {
+  constructor(col, row) {
+    super({ faction: 'B', col, row, name: 'Blindado', symbol: 'B',
+            move: 3, attack: 3, defense: 3, forbidden: ['M'] });
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 4. JOGO: estado, turnos, combate, IA, entrada e renderização
+ * ------------------------------------------------------------------- */
+class Game {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.ui = {
+      turn: document.getElementById('turnLabel'),
+      round: document.getElementById('roundLabel'),
+      ceasefire: document.getElementById('ceasefire'),
+      scoreA: document.getElementById('scoreA'),
+      scoreB: document.getElementById('scoreB'),
+      sel: document.getElementById('selInfo'),
+      log: document.getElementById('log'),
+      endBtn: document.getElementById('endTurnBtn')
+    };
+    this.bindInput();
+  }
+
+  /** (Re)inicia a partida. */
+  start(playerFaction) {
+    this.playerFaction = playerFaction;
+    this.currentFaction = playerFaction;   // o jogador começa
+    this.grid = new HexGrid(CONFIG.COLS, CONFIG.ROWS, CONFIG.HEX_SIZE, MAP_LAYOUT, CONFIG.MARGIN);
+    this.units = [];
+    this.selected = null;
+    this.reachable = new Map();
+    this.hover = null;
+    this.round = 1;
+    this.ceasefire = CONFIG.CEASEFIRE_START;
+    this.over = false;
+    this.winnerText = '';
+    this.busy = false;                     // true durante o turno da IA
+    this.runId = (this.runId || 0) + 1;    // invalida loops de IA antigos ao reiniciar
+    this.ui.log.innerHTML = '';
+
+    // A defensora começa controlando todos os pontos estratégicos
+    this.grid.allTiles().forEach(t => { if (t.strategic) t.owner = 'A'; });
+
+    this.spawnUnits();
+    this.units.filter(u => u.faction === this.currentFaction).forEach(u => u.resetTurn());
+    this.addLog(`Partida iniciada. Você comanda a ${FACTIONS[playerFaction].name}.`);
+    this.refresh();
+  }
+
+  /** Posições iniciais. */
+  spawnUnits() {
+    // Facção A (defensora): entrincheirada nos pontos estratégicos do oeste/centro
+    [[6, 1], [4, 3], [5, 6], [7, 8], [10, 5], [9, 3]]
+      .forEach(([c, r]) => this.units.push(new EntrenchedInfantry(c, r)));
+    // Facção B (atacante): vinda do leste
+    [[14, 1], [14, 6]].forEach(([c, r]) => this.units.push(new AttackDrone(c, r)));
+    [[14, 3], [14, 5], [14, 8]].forEach(([c, r]) => this.units.push(new Armored(c, r)));
+  }
+
+  /* ----------------------------- Consultas ----------------------------- */
+
+  unitAt(c, r) { return this.units.find(u => u.col === c && u.row === r) || null; }
+  isPlayerTurn() { return this.currentFaction === this.playerFaction; }
+
+  /** Pontos estratégicos controlados por cada facção. */
+  score() {
+    const s = { A: 0, B: 0 };
+    this.grid.allTiles().forEach(t => { if (t.strategic && t.owner) s[t.owner]++; });
+    return s;
+  }
+
+  /**
+   * Hexágonos alcançáveis pela unidade (Dijkstra simples).
+   * Regras:
+   *  - custo = custo do terreno (Drone: sempre 1);
+   *  - Blindado não entra em montanha;
+   *  - unidades bloqueiam, exceto para o Drone (sobrevoa, mas não pode parar em hex ocupado);
+   *  - "movimento mínimo": uma unidade sempre pode dar 1 passo com seu movimento cheio,
+   *    mesmo que o terreno custe mais (senão a Infantaria, mov. 1, jamais entraria em montanhas).
+   * Retorna Map "col,row" -> custo.
+   */
+  getReachable(unit) {
+    const best = new Map();
+    const startKey = key(unit.col, unit.row);
+    best.set(startKey, 0);
+    const open = [{ col: unit.col, row: unit.row, cost: 0 }];
+
+    while (open.length) {
+      open.sort((a, b) => a.cost - b.cost);
+      const cur = open.shift();
+      if (cur.cost > best.get(key(cur.col, cur.row))) continue;
+
+      for (const n of this.grid.neighbors(cur.col, cur.row)) {
+        if (!unit.canEnter(n.terrain)) continue;
+        if (this.unitAt(n.col, n.row) && !unit.flying) continue;
+        let step = unit.stepCost(n.terrain);
+        if (cur.cost === 0) step = Math.min(step, unit.move);  // movimento mínimo
+        const nc = cur.cost + step;
+        if (nc > unit.move) continue;
+        const k = key(n.col, n.row);
+        if (!best.has(k) || nc < best.get(k)) {
+          best.set(k, nc);
+          open.push({ col: n.col, row: n.row, cost: nc });
+        }
+      }
+    }
+    best.delete(startKey);
+    // não se pode terminar o movimento em hex ocupado
+    for (const k of [...best.keys()]) {
+      const [c, r] = k.split(',').map(Number);
+      if (this.unitAt(c, r)) best.delete(k);
+    }
+    return best;
+  }
+
+  /** Chance (0..1) de o atacante vencer: (Atq + d6) > (Def + bônus de terreno). */
+  winChance(att, def) {
+    const dfn = def.defense + this.grid.get(def.col, def.row).terrain.defBonus;
+    let wins = 0;
+    for (let d = 1; d <= 6; d++) if (att.attack + d > dfn) wins++;
+    return wins / 6;
+  }
+
+  /** Inimigos adjacentes a uma posição, do ponto de vista da facção dada. */
+  adjacentEnemies(col, row, faction) {
+    return this.grid.neighbors(col, row)
+      .map(t => this.unitAt(t.col, t.row))
+      .filter(u => u && u.faction !== faction);
+  }
+
+  /* ------------------------------ Ações -------------------------------- */
+
+  select(unit) {
+    this.selected = unit;
+    this.reachable = (unit && !unit.hasMoved && unit.faction === this.currentFaction)
+      ? this.getReachable(unit) : new Map();
+    this.refresh();
+  }
+
+  deselect() { this.select(null); }
+
+  /** Move a unidade e captura o ponto estratégico, se houver. */
+  moveUnit(unit, col, row) {
+    unit.col = col;
+    unit.row = row;
+    unit.hasMoved = true;
+    const tile = this.grid.get(col, row);
+    if (tile.strategic && tile.owner !== unit.faction) {
+      tile.owner = unit.faction;
+      this.addLog(`${unit.label} capturou um Ponto Estratégico!`, unit.faction);
+    }
+  }
+
+  /**
+   * Combate: (Ataque + d6) vs (Defesa + bônus do terreno do alvo).
+   * Atacante vence se o total for MAIOR; empate favorece o defensor.
+   * O perdedor é removido do mapa.
+   */
+  attack(att, def) {
+    const roll = rollDie();
+    const terrain = this.grid.get(def.col, def.row).terrain;
+    const atkTotal = att.attack + roll;
+    const defTotal = def.defense + terrain.defBonus;
+    const win = atkTotal > defTotal;
+    const loser = win ? def : att;
+
+    att.hasAttacked = true;
+    att.hasMoved = true;     // atacar encerra a ação da unidade
+    this.units = this.units.filter(u => u !== loser);
+
+    this.addLog(
+      `${att.label} atacou ${def.label} em ${terrain.name}: ` +
+      `${att.attack}+🎲${roll}=${atkTotal} vs ${def.defense}+${terrain.defBonus}=${defTotal} → ` +
+      `${loser.label} foi destruído.`, att.faction);
+
+    if (this.selected === loser) this.selected = null;
+    this.reachable = new Map();
+    this.checkElimination();
+  }
+
+  /* ------------------------------ Turnos ------------------------------- */
+
+  /** Encerra o turno atual e passa a vez. */
+  endTurn() {
+    if (this.over || this.busy) return;
+    this.deselect();
+
+    if (this.currentFaction === this.playerFaction) {
+      // Vez do inimigo
+      this.currentFaction = otherFaction(this.playerFaction);
+      this.units.filter(u => u.faction === this.currentFaction).forEach(u => u.resetTurn());
+      this.refresh();
+      this.runAI();
+    } else {
+      // Fim da rodada: o relógio de cessar-fogo avança
+      this.ceasefire--;
+      this.round++;
+      if (this.ceasefire <= 0) { this.endByCeasefire(); return; }
+      this.currentFaction = this.playerFaction;
+      this.units.filter(u => u.faction === this.currentFaction).forEach(u => u.resetTurn());
+      this.addLog(`— Rodada ${this.round} — Cessar-fogo em ${this.ceasefire}.`);
+      this.refresh();
+    }
+  }
+
+  /** Cessar-fogo chegou a 0: vence quem controla mais pontos. */
+  endByCeasefire() {
+    const s = this.score();
+    let msg;
+    if (s.A > s.B) msg = 'Cessar-fogo: Facção A (Defensora) vence!';
+    else if (s.B > s.A) msg = 'Cessar-fogo: Facção B (Atacante) vence!';
+    else msg = 'Cessar-fogo: empate territorial.';
+    this.finish(`${msg} (A ${s.A} × ${s.B} B)`);
+  }
+
+  /** Fim de jogo por eliminação total. */
+  checkElimination() {
+    const hasA = this.units.some(u => u.faction === 'A');
+    const hasB = this.units.some(u => u.faction === 'B');
+    if (!hasA) this.finish('Facção A foi eliminada. Facção B vence!');
+    else if (!hasB) this.finish('Facção B foi eliminada. Facção A vence!');
+  }
+
+  finish(text) {
+    this.over = true;
+    this.winnerText = text;
+    this.addLog(text);
+    this.deselect();
+  }
+
+  /* -------------------------------- IA --------------------------------- */
+
+  /** Executa o turno da facção inimiga, uma unidade por vez. */
+  async runAI() {
+    this.busy = true;
+    const id = this.runId;
+    const faction = this.currentFaction;
+    const mine = this.units.filter(u => u.faction === faction);
+
+    for (const u of mine) {
+      await sleep(CONFIG.AI_DELAY);
+      if (id !== this.runId || this.over) return;     // partida reiniciada ou encerrada
+      if (!this.units.includes(u)) continue;          // morreu no caminho
+      this.aiActUnit(u);
+      this.refresh();
+    }
+    await sleep(CONFIG.AI_DELAY);
+    if (id !== this.runId) return;
+    this.busy = false;
+    if (!this.over) this.endTurn();
+  }
+
+  /** Objetivos da IA: pontos que ainda não possui/ocupa; senão, unidades inimigas. */
+  aiGoals(unit) {
+    const f = unit.faction;
+    let goals = this.grid.allTiles().filter(t => {
+      if (!t.strategic) return false;
+      const occ = this.unitAt(t.col, t.row);
+      return t.owner !== f || !(occ && occ.faction === f);
+    });
+    // não considerar o hex onde a própria unidade já está parada
+    goals = goals.filter(t => !(t.col === unit.col && t.row === unit.row));
+    if (!goals.length) goals = this.units.filter(e => e.faction !== f);
+    return goals;
+  }
+
+  /** Decide e executa a ação de uma unidade da IA: mover e depois atacar. */
+  aiActUnit(u) {
+    const grid = this.grid;
+    const f = u.faction;
+    const here = grid.get(u.col, u.row);
+    const enemyNear = this.units.some(e => e.faction !== f && grid.distance(e, u) <= 2);
+
+    // Regra de "manter posição": já está num ponto seu e não há ameaça próxima
+    const holding = here.strategic && here.owner === f && !enemyNear;
+
+    if (!holding) {
+      const goals = this.aiGoals(u);
+      const candidates = [{ col: u.col, row: u.row }];
+      for (const k of this.getReachable(u).keys()) {
+        const [c, r] = k.split(',').map(Number);
+        candidates.push({ col: c, row: r });
+      }
+
+      let best = null, bestScore = -Infinity;
+      for (const c of candidates) {
+        const tile = grid.get(c.col, c.row);
+        const dGoal = goals.length ? Math.min(...goals.map(g => grid.distance(c, g))) : 0;
+        // quão boa é a melhor luta possível a partir deste hex?
+        let bestP = 0;
+        for (const e of this.adjacentEnemies(c.col, c.row, f)) bestP = Math.max(bestP, this.winChance(u, e));
+
+        let score = -dGoal * 2 + tile.terrain.defBonus * 0.5;
+        if (bestP >= CONFIG.AI_MIN_WIN_CHANCE) score += 4 * bestP;
+        if (tile.strategic) score += tile.owner !== f ? 3 : 2;
+        score += Math.random() * 0.3;   // desempate aleatório
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
+      if (best && (best.col !== u.col || best.row !== u.row)) this.moveUnit(u, best.col, best.row);
+    }
+
+    // Ataque: escolhe o alvo adjacente com melhor chance
+    const targets = this.adjacentEnemies(u.col, u.row, f)
+      .map(e => ({ e, p: this.winChance(u, e) }))
+      .sort((a, b) => b.p - a.p);
+    if (targets.length && targets[0].p >= CONFIG.AI_MIN_WIN_CHANCE) this.attack(u, targets[0].e);
+  }
+
+  /* ------------------------------ Entrada ------------------------------ */
+
+  bindInput() {
+    const cv = this.canvas;
+    const toHex = e => {
+      const rect = cv.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (cv.width / rect.width);
+      const py = (e.clientY - rect.top) * (cv.height / rect.height);
+      return this.grid.pixelToHex(px, py);
+    };
+
+    // Clique esquerdo: selecionar / mover
+    cv.addEventListener('click', e => {
+      if (this.over || this.busy || !this.isPlayerTurn()) return;
+      const tile = toHex(e);
+      if (!tile) { this.deselect(); return; }
+      const occ = this.unitAt(tile.col, tile.row);
+
+      if (occ && occ.faction === this.playerFaction) {         // seleciona unidade própria
+        this.select(occ === this.selected ? null : occ);
+      } else if (occ) {                                         // inimigo
+        this.addLog('Use o clique direito para atacar um inimigo vizinho.');
+      } else if (this.selected && this.reachable.has(key(tile.col, tile.row))) {
+        this.moveUnit(this.selected, tile.col, tile.row);       // move
+        this.reachable = new Map();
+        this.refresh();
+      } else {
+        this.deselect();
+      }
+    });
+
+    // Clique direito: atacar inimigo vizinho
+    cv.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      if (this.over || this.busy || !this.isPlayerTurn() || !this.selected) return;
+      const tile = toHex(e);
+      if (!tile) return;
+      const target = this.unitAt(tile.col, tile.row);
+      const u = this.selected;
+      if (!target || target.faction === u.faction) return;
+      if (this.grid.distance(u, target) !== 1) { this.addLog('Alvo fora de alcance (precisa ser vizinho).'); return; }
+      if (u.hasAttacked) { this.addLog('Esta unidade já atacou neste turno.'); return; }
+      this.attack(u, target);
+      this.refresh();
+    });
+
+    cv.addEventListener('mousemove', e => { this.hover = toHex(e); this.render(); });
+    cv.addEventListener('mouseleave', () => { this.hover = null; this.render(); });
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (this.isPlayerTurn()) this.endTurn(); }
+      if (e.code === 'Escape') this.deselect();
+    });
+    this.ui.endBtn.addEventListener('click', () => { if (this.isPlayerTurn()) this.endTurn(); });
+  }
+
+  /* ---------------------------- Renderização --------------------------- */
+
+  refresh() { this.render(); this.updateUI(); }
+
+  render() {
+    const ctx = this.ctx, grid = this.grid, S = grid.size;
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+    // 1) Terreno
+    for (const t of grid.allTiles()) this.drawTile(t);
+
+    // 2) Destaques de movimento
+    for (const k of this.reachable.keys()) {
+      const [c, r] = k.split(',').map(Number);
+      const p = grid.center(c, r);
+      grid.path(ctx, p.x, p.y, S - 1);
+      ctx.fillStyle = 'rgba(255, 235, 59, 0.50)';
+      ctx.fill();
+    }
+
+    // 3) Inimigos atacáveis (vizinhos do selecionado)
+    if (this.selected && !this.selected.hasAttacked && this.isPlayerTurn()) {
+      for (const e of this.adjacentEnemies(this.selected.col, this.selected.row, this.selected.faction)) {
+        const p = grid.center(e.col, e.row);
+        grid.path(ctx, p.x, p.y, S - 2);
+        ctx.strokeStyle = '#ff1744'; ctx.lineWidth = 4; ctx.stroke();
+      }
+    }
+
+    // 4) Hover e seleção
+    if (this.hover) {
+      const p = grid.center(this.hover.col, this.hover.row);
+      grid.path(ctx, p.x, p.y, S - 1);
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    if (this.selected) {
+      const p = grid.center(this.selected.col, this.selected.row);
+      grid.path(ctx, p.x, p.y, S - 1);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke();
+    }
+
+    // 5) Unidades
+    for (const u of this.units) this.drawUnit(u);
+
+    // 6) Banner de fim de jogo
+    if (this.over) {
+      ctx.fillStyle = 'rgba(0,0,0,0.65)';
+      ctx.fillRect(0, this.canvas.height / 2 - 50, this.canvas.width, 100);
+      ctx.fillStyle = '#ffd54f';
+      ctx.font = 'bold 26px "Segoe UI", Arial';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(this.winnerText, this.canvas.width / 2, this.canvas.height / 2 - 8);
+      ctx.fillStyle = '#ddd'; ctx.font = '16px "Segoe UI", Arial';
+      ctx.fillText('Use "Reiniciar partida" para jogar de novo', this.canvas.width / 2, this.canvas.height / 2 + 24);
+    }
+  }
+
+  drawTile(t) {
+    const ctx = this.ctx, grid = this.grid, S = grid.size;
+    const p = grid.center(t.col, t.row);
+
+    grid.path(ctx, p.x, p.y);
+    ctx.fillStyle = t.terrain.color;
+    ctx.fill();
+    ctx.strokeStyle = '#1b1f24'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (t.terrain.key === 'M') {
+      ctx.fillStyle = '#8a8a8a'; ctx.font = `${S * 0.7}px Arial`;
+      ctx.fillText('▲', p.x, p.y + 1);
+    } else if (t.strategic) {
+      // anel na cor do controlador atual
+      if (t.owner) {
+        grid.path(ctx, p.x, p.y, S - 5);
+        ctx.strokeStyle = FACTIONS[t.owner].color; ctx.lineWidth = 3.5; ctx.stroke();
+      }
+      ctx.fillStyle = '#1d4f6e'; ctx.font = `${S * 0.5}px Arial`;
+      ctx.fillText('★', p.x, p.y - S * 0.62 + 6);
+    }
+  }
+
+  drawUnit(u) {
+    const ctx = this.ctx, grid = this.grid, S = grid.size;
+    const p = grid.center(u.col, u.row);
+    const done = u.faction === this.currentFaction && u.hasMoved;
+
+    ctx.save();
+    ctx.globalAlpha = done ? (u.hasAttacked ? 0.45 : 0.7) : 1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, S * 0.58, 0, Math.PI * 2);
+    ctx.fillStyle = u.color; ctx.fill();
+    ctx.lineWidth = (u === this.selected) ? 4 : 2;
+    ctx.strokeStyle = (u === this.selected) ? '#ffeb3b' : '#fff';
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.round(S * 0.7)}px "Segoe UI", Arial`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(u.symbol, p.x, p.y + 1);
+    ctx.restore();
+  }
+
+  /* ------------------------------- UI ---------------------------------- */
+
+  updateUI() {
+    const ui = this.ui, s = this.score();
+    ui.turn.textContent = this.over ? 'Fim de jogo'
+      : (this.isPlayerTurn() ? 'Jogador' : 'Inimigo') + ` (${FACTIONS[this.currentFaction].short})`;
+    ui.round.textContent = this.round;
+    ui.ceasefire.textContent = this.ceasefire;
+    ui.scoreA.textContent = s.A;
+    ui.scoreB.textContent = s.B;
+    ui.endBtn.disabled = this.over || this.busy || !this.isPlayerTurn();
+
+    const u = this.selected;
+    if (!u) {
+      ui.sel.textContent = 'Nenhuma';
+    } else {
+      const tile = this.grid.get(u.col, u.row);
+      const status = u.hasAttacked ? 'já atacou' : (u.hasMoved ? 'já moveu (pode atacar)' : 'pronta');
+      ui.sel.innerHTML =
+        `<b class="${u.faction}">${u.name}</b> (Facção ${u.faction})<br>` +
+        `Mov ${u.move} · Atq ${u.attack} · Def ${u.defense}<br>` +
+        `Terreno: ${tile.terrain.name}<br>Status: ${status}`;
+    }
+  }
+
+  addLog(text, cls = '') {
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = text;
+    this.ui.log.prepend(d);
+    while (this.ui.log.children.length > 60) this.ui.log.lastChild.remove();
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 5. INICIALIZAÇÃO
+ * ------------------------------------------------------------------- */
+const game = new Game(document.getElementById('board'));
+const factionSelect = document.getElementById('factionSelect');
+document.getElementById('restartBtn').addEventListener('click', () => game.start(factionSelect.value));
+game.start(factionSelect.value);   // padrão: jogador = Facção B (atacante)
+</script>
+</body>
+</html>

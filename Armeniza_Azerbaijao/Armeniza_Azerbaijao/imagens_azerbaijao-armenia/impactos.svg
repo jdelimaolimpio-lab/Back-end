@@ -1,0 +1,22 @@
+<svg viewBox="0 0 760 190" role="img" aria-labelledby="impacto-titulo impacto-desc"
+            xmlns="http://www.w3.org/2000/svg">
+            <title id="impacto-titulo">Deslocamento de moradores para a Armênia em 2023</title>
+            <desc id="impacto-desc">Símbolos de pessoas e uma seta mostram o deslocamento de moradores de
+              Nagorno-Karabakh em direção à Armênia.</desc>
+            <rect width="760" height="190" fill="#edf3f7" />
+            <g fill="#173f5f">
+              <circle cx="115" cy="71" r="17" />
+              <path d="M84 139c0-19 14-34 31-34s31 15 31 34v10H84Z" />
+              <circle cx="178" cy="82" r="13" />
+              <path d="M153 139c0-16 11-28 25-28s25 12 25 28v10h-50Z" />
+              <circle cx="224" cy="90" r="11" />
+              <path d="M203 140c0-13 9-23 21-23s21 10 21 23v9h-42Z" />
+            </g>
+            <path d="M290 98h250" stroke="#d77935" stroke-width="8" stroke-linecap="round" />
+            <path d="m540 98-24-16v32Z" fill="#d77935" />
+            <rect x="579" y="55" width="126" height="86" rx="14" fill="#dce9f1" stroke="#9cb7c8" stroke-width="2" />
+            <text x="642" y="89" text-anchor="middle" fill="#173f5f" font-size="14">Armênia</text>
+            <text x="642" y="116" text-anchor="middle" fill="#173f5f" font-size="22" font-weight="700">100 mil+</text>
+            <text x="380" y="163" text-anchor="middle" fill="#53677b" font-size="14">pessoas chegaram à Armênia após a
+              escalada de 2023</text>
+          </svg>
